@@ -1,0 +1,19 @@
+{
+  "name": "FabSafe 刷题舱 · 半导体消防监控与EHS演练",
+  "short_name": "FabSafe",
+  "description": "面向半导体 Fab 厂消防监控运行与 EHS 备考的轻量刷题、报警情景模拟与专业英文闪卡 PWA 应用",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f4f7fb",
+  "theme_color": "#0f172a",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
