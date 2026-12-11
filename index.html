@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="FabSafe" />
+  <title>FabSafe 刷题舱 · 半导体消防监控与 EHS 演练</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar" aria-label="主导航">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="32" height="32">
+            <rect width="36" height="36" rx="9" fill="#0f172a" />
+            <path d="M18 6L28 10V17.5C28 24 23.8 29 18 31C12.2 29 8 24 8 17.5V10L18 6Z" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linejoin="round" />
+            <path d="M14 18.2L16.8 21L22.5 14.8" fill="none" stroke="#34d399" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">FabSafe 刷题舱</div>
+          <div class="brand-sub">Fab 消防监控 · EHS 备考</div>
+        </div>
+      </div>
+
+      <nav class="nav-list" id="desktopNav">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">📊</span><span>学习看板</span>
+        </button>
+        <button class="nav-item" data-view="quiz">
+          <span class="nav-icon">📝</span><span>专项刷题</span>
+        </button>
+        <button class="nav-item" data-view="scenarios">
+          <span class="nav-icon">🚨</span><span>中控报警演练</span>
+        </button>
+        <button class="nav-item" data-view="flashcards">
+          <span class="nav-icon">🗂️</span><span>EHS 英文词卡</span>
+        </button>
+        <button class="nav-item" data-view="mistakes">
+          <span class="nav-icon">🔖</span><span>错题与题库</span>
+          <span class="nav-badge" id="sidebarMistakeCount" hidden>0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn btn-ghost btn-sm full-width" id="installPwaBtn" hidden>
+          📲 安装到桌面 (PWA)
+        </button>
+        <button class="btn btn-outline btn-sm full-width" id="themeToggleBtn">
+          🌙 切换夜班深色模式
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-wrap">
+      <!-- Mobile Top Bar -->
+      <header class="mobile-header">
+        <div class="mobile-brand">
+          <span class="mobile-dot"></span>
+          <strong>FabSafe 刷题舱</strong>
+        </div>
+        <div class="mobile-actions">
+          <button class="icon-btn" id="mobileInstallBtn" title="安装 PWA" hidden>📲</button>
+          <button class="icon-btn" id="mobileThemeBtn" title="切换深浅色主题">🌙</button>
+        </div>
+      </header>
+
+      <main class="main-content" id="mainContent">
+        <!-- View 1: Dashboard -->
+        <section class="view active" id="view-dashboard">
+          <div class="hero-card">
+            <div class="hero-top">
+              <div>
+                <div class="pill pill-accent">上海 Fab 新厂 · 消防监控运行岗</div>
+                <h1 class="hero-title">今天也离“防背锅 + 高薪 EHS”更近一步</h1>
+                <p class="hero-desc">覆盖 P0 特气/GDS/VESDA/气体灭火、P1 消防隔离与国标、中控报警多步情景模拟及专业英文词卡。</p>
+              </div>
+              <div class="streak-box">
+                <div class="streak-num" id="statStreak">0</div>
+                <div class="streak-label">连续打卡(天)</div>
+              </div>
+            </div>
+
+            <div class="kpi-grid">
+              <div class="kpi-item">
+                <div class="kpi-label">刷题掌握率</div>
+                <div class="kpi-val" id="statQuizRate">0%</div>
+                <div class="kpi-sub" id="statQuizSub">已掌握 0 / 0 题</div>
+              </div>
+              <div class="kpi-item">
+                <div class="kpi-label">中控情景通关</div>
+                <div class="kpi-val" id="statScenarioRate">0 / 6</div>
+                <div class="kpi-sub">零失误演练达标</div>
+              </div>
+              <div class="kpi-item">
+                <div class="kpi-label">EHS 词卡熟记</div>
+                <div class="kpi-val" id="statFlashcardRate">0 / 30</div>
+                <div class="kpi-sub">外企与系统术语</div>
+              </div>
+              <div class="kpi-item">
+                <div class="kpi-label">待攻克错题</div>
+                <div class="kpi-val text-danger" id="statMistakeNum">0</div>
+                <div class="kpi-sub">答对即可移出</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-header">
+            <h2>快捷训练入口</h2>
+          </div>
+          <div class="quick-grid">
+            <button class="quick-card" id="quickRandom10">
+              <div class="quick-icon bg-blue">⚡</div>
+              <div>
+                <div class="quick-title">随机 10 题速刷</div>
+                <div class="quick-desc">碎片时间 5 分钟热身，随机抽检 P0/P1 考点</div>
+              </div>
+            </button>
+            <button class="quick-card" id="quickScenario">
+              <div class="quick-icon bg-red">🚨</div>
+              <div>
+                <div class="quick-title">中控室报警演练</div>
+                <div class="quick-desc">模拟 SiH₄ 泄漏、口头求屏蔽烟感、配电室气体灭火</div>
+              </div>
+            </button>
+            <button class="quick-card" id="quickMistakes">
+              <div class="quick-icon bg-amber">🎯</div>
+              <div>
+                <div class="quick-title">专攻错题本</div>
+                <div class="quick-desc">集中消灭薄弱点，强化标准 SOP 记忆</div>
+              </div>
+            </button>
+            <button class="quick-card" id="quickFlashcards">
+              <div class="quick-icon bg-emerald">🔤</div>
+              <div>
+                <div class="quick-title">EHS 高频词卡</div>
+                <div class="quick-desc">翻卡记牢 GDS/VESDA/LOTO/NFPA 318 等术语</div>
+              </div>
+            </button>
+          </div>
+
+          <div class="section-header">
+            <h2>各模块掌握进度</h2>
+            <span class="muted-text">点击任意模块直接进入专项刷题</span>
+          </div>
+          <div class="module-grid" id="dashboardModules"></div>
+        </section>
+
+        <!-- View 2: Quiz -->
+        <section class="view" id="view-quiz">
+          <div class="toolbar">
+            <div class="filter-chips" id="quizCategoryChips"></div>
+            <div class="mode-controls">
+              <select id="quizModeSelect" class="select-input" aria-label="刷题模式">
+                <option value="order">顺序练习</option>
+                <option value="random">随机乱序</option>
+                <option value="unmastered">仅刷未掌握</option>
+                <option value="mistakes">错题专攻</option>
+                <option value="bookmarks">我的收藏</option>
+              </select>
+              <button class="btn btn-outline btn-sm" id="restartQuizBtn">重新开始</button>
+            </div>
+          </div>
+
+          <div id="quizContainer"></div>
+        </section>
+
+        <!-- View 3: Scenarios -->
+        <section class="view" id="view-scenarios">
+          <div id="scenarioListView">
+            <div class="section-header">
+              <div>
+                <h2>中控室报警与隔离情景演练</h2>
+                <p class="muted-text">高还原模拟上海 Fab 新厂值班弹窗与厂商施压场景，练出“不慌、不乱、不背锅”的条件反射。</p>
+              </div>
+            </div>
+            <div class="scenario-grid" id="scenarioGrid"></div>
+          </div>
+
+          <div id="scenarioPlayView" hidden></div>
+        </section>
+
+        <!-- View 4: Flashcards -->
+        <section class="view" id="view-flashcards">
+          <div class="toolbar">
+            <div class="filter-chips" id="fcFilterChips">
+              <button class="chip active" data-fc-filter="all">全部词卡</button>
+              <button class="chip" data-fc-filter="unlearned">未掌握 / 模糊</button>
+              <button class="chip" data-fc-filter="known">已掌握</button>
+            </div>
+            <div class="mode-controls">
+              <button class="btn btn-outline btn-sm" id="fcShuffleBtn">🔀 洗牌乱序</button>
+            </div>
+          </div>
+
+          <div class="fc-stage" id="fcStage"></div>
+        </section>
+
+        <!-- View 5: Mistakes & Bank -->
+        <section class="view" id="view-mistakes">
+          <div class="sub-tabs" id="bankSubTabs">
+            <button class="sub-tab active" data-subtab="mistakes-list">错题本 (<span id="tabMistakeCount">0</span>)</button>
+            <button class="sub-tab" data-subtab="bookmarks-list">收藏夹 (<span id="tabBookmarkCount">0</span>)</button>
+            <button class="sub-tab" data-subtab="bank-manage">自定义题库与备份</button>
+          </div>
+
+          <div id="subtab-mistakes-list" class="subtab-panel active"></div>
+          <div id="subtab-bookmarks-list" class="subtab-panel"></div>
+          <div id="subtab-bank-manage" class="subtab-panel">
+            <div class="card stack-gap">
+              <h3>📥 导入自定义题目（JSON）</h3>
+              <p class="muted-text">
+                后续备考<strong>消防设施操作员</strong>、<strong>注册安全工程师</strong>，或入职后整理自己的脱敏 SOP 笔记时，可按下方格式粘贴 JSON 一键导入，自动合并到你的本地题库中。
+              </p>
+              <div class="code-actions">
+                <button class="btn btn-outline btn-sm" id="fillSampleJsonBtn">填入示例 JSON 模板</button>
+                <button class="btn btn-outline btn-sm" id="clearCustomQBtn">清空已导入自定义题 (<span id="customQCount">0</span>)</button>
+              </div>
+              <textarea id="customJsonInput" class="json-textarea" rows="8" placeholder='粘贴题目数组 JSON，点击上方“填入示例 JSON 模板”查看格式...'></textarea>
+              <div class="row-actions">
+                <button class="btn btn-primary" id="importCustomJsonBtn">校验并导入题库</button>
+              </div>
+              <div id="importFeedback" class="feedback-inline" hidden></div>
+            </div>
+
+            <div class="card stack-gap">
+              <h3>💾 学习记录备份与恢复</h3>
+              <p class="muted-text">所有刷题进度、错题本、词卡记忆状态均保存在当前浏览器本地。更换手机或电脑前可导出备份文件。</p>
+              <div class="row-actions wrap">
+                <button class="btn btn-outline" id="exportBackupBtn">导出进度备份 (.json)</button>
+                <label class="btn btn-outline file-btn">
+                  导入进度备份 (.json)
+                  <input type="file" id="importBackupInput" accept=".json" hidden />
+                </label>
+                <button class="btn btn-danger-outline" id="resetProgressBtn">重置全部学习进度</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Tab Bar -->
+    <nav class="bottom-nav" id="mobileNav" aria-label="移动端导航">
+      <button class="bottom-nav-item active" data-view="dashboard">
+        <span>📊</span><small>看板</small>
+      </button>
+      <button class="bottom-nav-item" data-view="quiz">
+        <span>📝</span><small>刷题</small>
+      </button>
+      <button class="bottom-nav-item" data-view="scenarios">
+        <span>🚨</span><small>演练</small>
+      </button>
+      <button class="bottom-nav-item" data-view="flashcards">
+        <span>🗂️</span><small>词卡</small>
+      </button>
+      <button class="bottom-nav-item" data-view="mistakes">
+        <span>🔖</span><small>错题</small>
+      </button>
+    </nav>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./data/questions.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
